@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariana's Trench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Cursor Glow -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="site-title" id="site-title">Mariana's Trench</div>
+    <nav id="main-nav">
+      <a href="#part-1">Part 1</a>
+      <span class="nav-separator">•</span>
+      <a href="#part-2">Part 2</a>
+      <span class="nav-separator">•</span>
+      <a href="#part-3">Part 3</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Initial Entry Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 id="hero-heading">What is the Mariana Trench?</h1>
+        <div class="divider-line"></div>
+        <p id="hero-desc">
+          The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean. Reaching
+          depths of nearly 36,000 feet, it is a realm of perpetual darkness, immense pressure, and unique lifeforms.
+        </p>
+
+        <!-- Click to scroll indicator -->
+        <a href="#part-1" class="scroll-indicator" id="scroll-down-btn" aria-label="Click to scroll down">
+          <div class="scroll-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <span class="scroll-label">(Click to Scroll)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Parts Container (Part 1, Part 2, Part 3) -->
+    <div id="parts-container">
+      <div class="timeline-spine"></div>
+
+      <!-- Part 1 -->
+      <section class="part-section" id="part-1">
+        <div class="part-header">
+          <h2 class="part-title">Part 1 - The Sunlight &amp; Twilight Zones</h2>
+          <p class="part-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Model 1: Anglerfish (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box anglerfish-box">
+              <model-viewer class="modelviewer" src="models/outer-wilds-angler-fish/source/AnglerFish.glb" ar
+                shadow-intensity="1" disable-zoom auto-rotate interaction-prompt="none" field-of-view="18deg"
+                min-field-of-view="18deg" max-field-of-view="18deg" touch-action="pan-y"></model-viewer>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Anglerfish</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Uses a bioluminescent lure to attract prey in near pitch-black waters.</p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+
+          <!-- Model 2: Barreleye Fish (Right) -->
+          <div class="creature-row right">
+            <div class="timeline-node"></div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Barreleye Fish</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Features transparent, fluid-filled dome on its head with glowing tubular eyes.
+              </p>
+            </div>
+            <div class="creature-model-box">
+              <model-viewer class="modelviewer" src="models/goblin-sharkzip/fish_-_deep_sea.glb" ar shadow-intensity="1"
+                disable-zoom auto-rotate interaction-prompt="none" field-of-view="25deg" min-field-of-view="25deg"
+                max-field-of-view="25deg" touch-action="pan-y"></model-viewer>
+            </div>
+          </div>
+
+          <!-- Model 3: Goblin Shark (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box">
+              <model-viewer class="modelviewer" src="models/21861_Goblin_Shark_v1.glb" ar shadow-intensity="1"
+                disable-zoom auto-rotate interaction-prompt="none" field-of-view="18deg" min-field-of-view="18deg"
+                max-field-of-view="18deg" touch-action="pan-y"></model-viewer>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Goblin Shark</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">A rare deep-sea shark known for its protruding jaws and elongated snout.</p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 2 -->
+      <section class="part-section" id="part-2">
+        <div class="part-header">
+          <h2 class="part-title">Part 2 - The Midnight &amp; Abyssal Zones</h2>
+          <p class="part-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam,
+            quis nostrud exercitation ullamco laboris.</p>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Model 1: Dumbo Octopus (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box">
+              <model-viewer class="modelviewer" src="models/dumbo_octopus.glb" ar shadow-intensity="1" camera-controls
+                disable-zoom auto-rotate interaction-prompt="none" field-of-view="25deg" min-field-of-view="25deg"
+                max-field-of-view="25deg" touch-action="pan-y"></model-viewer>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Dumbo Octopus</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Deepest-living octopus known, named for ear-like fins that propel it through the
+                abyss.</p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+
+          <!-- Model 2: Giant Amphipod (Right) -->
+          <div class="creature-row right">
+            <div class="timeline-node"></div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Giant Amphipod</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Shrimp-like scavengers that grow unusually large due to deep-sea gigantism.</p>
+            </div>
+            <div class="creature-model-box">
+              <span class="model-tag">Model 2</span>
+              <span class="model-sub">[3D Placeholder]</span>
+            </div>
+          </div>
+
+          <!-- Model 3: Fangtooth (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box">
+              <span class="model-tag">Model 3</span>
+              <span class="model-sub">[3D Placeholder]</span>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Fangtooth</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Possesses the largest teeth proportional to body size of any fish in the ocean.
+              </p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 3 -->
+      <section class="part-section" id="part-3">
+        <div class="part-header">
+          <h2 class="part-title">Part 3 - The Hadal Zone (The Trench Floor)</h2>
+          <p class="part-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in
+            reprehenderit in voluptate velit esse cillum.</p>
+        </div>
+
+        <div class="timeline-container">
+          <!-- Model 1: Mariana Snailfish (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box">
+              <model-viewer class="modelviewer" src="models/mariana_snailfish.glb" ar shadow-intensity="1" disable-zoom
+                auto-rotate interaction-prompt="none" field-of-view="25deg" min-field-of-view="25deg"
+                max-field-of-view="25deg" touch-action="pan-y"></model-viewer>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Mariana Snailfish</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">The deepest-living fish ever captured, thriving at depths exceeding 26,000 feet.
+              </p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+
+          <!-- Model 2: Xenophyophore (Right) -->
+          <div class="creature-row right">
+            <div class="timeline-node"></div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Xenophyophore</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Giant single-celled protozoans resembling sponges that carpet sections of the
+                seabed.</p>
+            </div>
+            <div class="creature-model-box">
+              <span class="model-tag">Model 2</span>
+              <span class="model-sub">[3D Placeholder]</span>
+            </div>
+          </div>
+
+          <!-- Model 3: Sea Cucumber (Left) -->
+          <div class="creature-row left">
+            <div class="creature-model-box">
+              <span class="model-tag">Model 3</span>
+              <span class="model-sub">[3D Placeholder]</span>
+            </div>
+            <div class="creature-branch">
+              <h3 class="creature-name">Sea Cucumber (Holothurian)</h3>
+              <div class="connector-line"></div>
+              <p class="creature-desc">Abundant scavengers feeding on marine snow that drifts down to the ocean floor.
+              </p>
+            </div>
+            <div class="timeline-node"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Creature Details Modal -->
+  <div id="creature-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button id="modal-close" class="modal-close" aria-label="Close popup">&times;</button>
+      <h2 id="modal-name" class="modal-title"></h2>
+      <p id="modal-scientific" class="modal-scientific"></p>
+      <div class="modal-section">
+        <strong>Description:</strong>
+        <p id="modal-desc"></p>
+      </div>
+      <div class="modal-section">
+        <strong>Fun Fact:</strong>
+        <p id="modal-fact"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

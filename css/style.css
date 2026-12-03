@@ -1,0 +1,719 @@
+@font-face {
+  font-family: "Trade Gothic Bold Condensed";
+  src: url("../fonts/Trade Gothic Bold Condensed No. 20.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+  background: linear-gradient(to bottom,
+      #00a6c9 0%,
+      #1e74bb 45%,
+      #0c1f50 80%,
+      #040b1e 100%);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .site-title {
+  font-family: "Trade Gothic Bold Condensed", sans-serif;
+}
+
+p {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+}
+
+/* Header & Navigation */
+header {
+  border-bottom: 1px solid #000000;
+  background-color: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  color: #e0e0e0;
+}
+
+.site-title {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 14px 0 6px 0;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  background-color: #0f0f0f;
+  padding-top: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  color: #000000;
+}
+
+.nav-separator {
+  color: #aaaaaa;
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+/* Hero Section (Entry Screen) */
+.hero-section {
+  min-height: calc(100vh - 85px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background-image: linear-gradient(rgba(0, 166, 201, 0.3), rgba(0, 166, 201, 0.3)), url(../imgs/2084c815-7ed7-48da-8feb-7f69dce6c9ed.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+.hero-content {
+  max-width: 650px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #111111;
+}
+
+.divider-line {
+  width: 48px;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  color: #1a1a1a;
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+
+/* Scroll Button */
+.scroll-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.scroll-circle {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #333333;
+  background-color: #333333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.scroll-circle svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+.scroll-label {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.scroll-indicator:hover .scroll-circle {
+  transform: translateY(3px);
+  background-color: #eaeaea;
+}
+
+/* ==========================================================================
+   Part Section (Scrollable with Fade-In / Fade-Out)
+   ========================================================================== */
+
+#parts-container {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.part-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 24px;
+
+  /* Fade in / Fade out transition */
+  opacity: 0.15;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+#part-1 {
+  border-top: none;
+}
+
+.part-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.part-header {
+  position: relative;
+  z-index: 2;
+  padding: 16px 0;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+/* Dark text for lighter zones (Part 1 & Part 2), white text for Part 3 */
+.part-title {
+  color: #111111;
+}
+
+.part-description {
+  color: #111111;
+}
+
+#part-3 .part-title,
+#part-3 .part-description {
+  color: #ffffff;
+}
+
+.part-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.part-description {
+  font-size: 1rem;
+  color: #1a1a1a;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Timeline Layout */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 95px;
+}
+
+/* Vertical Spine Line (continuous, centered at 50%) */
+.timeline-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  background-color: rgba(255, 255, 255, 0.65);
+  transform: translateX(-50%);
+}
+
+/* Creature Row Base */
+.creature-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 120px;
+}
+
+/* Connection node circle centered on the vertical spine */
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid #333333;
+  border-radius: 50%;
+  background-color: #ffffff;
+  z-index: 3;
+}
+
+/* Branch holding Name (above), Connector Line (at 50%), and Info (below) */
+.creature-branch {
+  position: relative;
+  width: 240px;
+  height: 250px;
+}
+
+/* Connector Line (always at 50% to connect directly to the circle) */
+.connector-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.65);
+  transform: translateY(-50%);
+}
+
+.creature-branch .creature-name {
+  position: absolute;
+  bottom: 50%;
+  left: 8px;
+  right: 8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.creature-branch .creature-desc {
+  display: none;
+}
+
+.creature-row:has(.creature-model-box:hover) .creature-name {
+  opacity: 1;
+}
+
+/* -------------------------------------------------------------------------
+   LEFT-SIDED CREATURES (e.g. Model 1, Model 3)
+   Layout order: [Model Box] -- [Branch: Name / Line / Info] -- [Node at 50%]
+   ------------------------------------------------------------------------- */
+.creature-row.left {
+  justify-content: flex-end;
+  padding-right: 50%;
+}
+
+.creature-row.left .creature-branch {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.creature-row.left .creature-name,
+.creature-row.left .creature-desc {
+  padding-left: 12px;
+  padding-right: 16px;
+}
+
+/* -------------------------------------------------------------------------
+   RIGHT-SIDED CREATURES (e.g. Model 2)
+   Layout order: [Node at 50%] -- [Branch: Name / Line / Info] -- [Model Box]
+   ------------------------------------------------------------------------- */
+.creature-row.right {
+  justify-content: flex-start;
+  padding-left: 50%;
+}
+
+.creature-row.right .creature-branch {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.creature-row.right .creature-name,
+.creature-row.right .creature-desc {
+  padding-left: 16px;
+  padding-right: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   Placeholder Box for 3D Models
+   ------------------------------------------------------------------------- */
+.creature-model-box {
+  position: relative;
+  width: 320px;
+  height: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.creature-model-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(160, 235, 255, 0.25) 0%,
+    rgba(0, 166, 201, 0.08) 45%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.creature-model-box:hover::before {
+  opacity: 1;
+}
+
+.creature-model-box.anglerfish-box {
+  width: 300px;
+  height: 240px;
+}
+
+#part-1 .creature-model-box {
+  width: 380px;
+  height: 300px;
+}
+
+#part-1 .creature-model-box.anglerfish-box {
+  width: 400px;
+  height: 310px;
+}
+
+#part-1 .creature-row:nth-child(3) .creature-model-box {
+  width: 420px;
+  height: 330px;
+}
+
+.modelviewer {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.modelviewer:focus {
+  outline: none;
+}
+
+model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+.model-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.model-sub {
+  font-size: 0.7rem;
+  color: #888888;
+  margin-top: 4px;
+}
+
+/* Text Info */
+.creature-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111111;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.creature-desc {
+  font-size: 0.82rem;
+  color: #555555;
+  line-height: 1.4;
+}
+
+/* -------------------------------------------------------------------------
+   Responsive adjustment for small screens
+   ------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+
+  .timeline-spine,
+  .timeline-node,
+  .connector-line {
+    display: none;
+  }
+
+  .creature-row.left,
+  .creature-row.right {
+    padding: 16px;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .creature-row.left .creature-model-box,
+  .creature-row.left .creature-branch,
+  .creature-row.right .creature-model-box,
+  .creature-row.right .creature-branch {
+    margin: 0;
+    width: 100%;
+  }
+
+  .creature-row.left .creature-name,
+  .creature-row.left .creature-desc,
+  .creature-row.right .creature-name,
+  .creature-row.right .creature-desc {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .creature-model-box {
+    width: 100%;
+    height: 100px;
+  }
+}
+
+/* ==========================================================================
+   Creature Details Modal
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* White creature names from Part 2 Model 3 onward */
+#part-2 .creature-row:nth-child(3) .creature-name,
+#part-3 .creature-name {
+  color: #ffffff;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: #dff3fd;
+  border: 1.5px solid #68a0af;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 28px 24px 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #555555;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #000000;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.modal-scientific {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #666666;
+  margin-bottom: 18px;
+}
+
+.modal-section {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.modal-section:last-child {
+  margin-bottom: 0;
+}
+
+.modal-section strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #111111;
+}
+
+/* ==========================================================================
+   Creature Details Modal
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* White creature names from Part 2 Model 3 onward */
+#part-2 .creature-row:nth-child(3) .creature-name,
+#part-3 .creature-name {
+  color: #ffffff;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: #dff3fd;
+  border: 1.5px solid #68a0af;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 28px 24px 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #555555;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #000000;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.modal-scientific {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #666666;
+  margin-bottom: 18px;
+}
+
+.modal-section {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.modal-section:last-child {
+  margin-bottom: 0;
+}
+
+.modal-section strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #111111;
+}
+
+/* ==========================================================================
+   Cursor Glow Effect
+   ========================================================================== */
+
+.cursor-glow {
+  position: fixed;
+  top: -500px;
+  left: -500px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(160, 235, 255, 0.35) 0%,
+      rgba(0, 166, 201, 0.12) 45%,
+      transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.15;
+  transition: opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   Cursor Glow Effect
+   ========================================================================== */
+
+.cursor-glow {
+  position: fixed;
+  top: -500px;
+  left: -500px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(160, 235, 255, 0.35) 0%,
+      rgba(0, 166, 201, 0.12) 45%,
+      transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.15;
+  transition: opacity 0.2s ease;
+}
+
+

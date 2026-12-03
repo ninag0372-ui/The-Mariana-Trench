@@ -1,0 +1,110 @@
+{
+  "title": "Mariana's Trench",
+  "navigation": [
+    { "label": "Part 1", "target": "#part-1" },
+    { "label": "Part 2", "target": "#part-2" },
+    { "label": "Part 3", "target": "#part-3" }
+  ],
+  "hero": {
+    "heading": "What is the Mariana Trench?",
+    "description": "The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean. Reaching depths of nearly 36,000 feet (11,000 meters), it is a realm of perpetual darkness, immense pressure, and unique lifeforms."
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "title": "Part 1 - The Sunlight & Twilight Zones",
+      "description": "The upper layers where sunlight gradually fades, transitioning into the dark depths.",
+      "creatures": [
+        {
+          "name": "Anglerfish",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "model": "models/outer-wilds-angler-fish/source/AnglerFish.glb",
+          "scientificName": "Melanocetus johnsonii",
+          "diet": "Small deep-sea fish, crustaceans, and cephalopods",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Barreleye Fish",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "right",
+          "scientificName": "Macropinna microstoma",
+          "diet": "Small crustaceans and jellyfish tentacles",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Goblin Shark",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "scientificName": "Mitsukurina owstoni",
+          "diet": "Deep-sea fish, squid, and crustaceans",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "title": "Part 2 - The Midnight & Abyssal Zones",
+      "description": "A freezing realm of complete darkness, under immense atmospheric pressure.",
+      "creatures": [
+        {
+          "name": "Dumbo Octopus",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "model": "models/dumbo_octopus.glb",
+          "scientificName": "Grimpoteuthis",
+          "diet": "Copepods, isopods, bristle worms, and amphipods",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Giant Amphipod",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "right",
+          "scientificName": "Alicella gigantea",
+          "diet": "Detritus, carrion, and decaying organic matter on the seafloor",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Fangtooth",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "scientificName": "Anoplogaster cornuta",
+          "diet": "Fish, squid, and crustaceans",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "title": "Part 3 - The Hadal Zone (The Trench Floor)",
+      "description": "The deepest recesses on Earth, home to specialized organisms adapted to extreme pressure.",
+      "creatures": [
+        {
+          "name": "Mariana Snailfish",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "model": "models/mariana_snailfish.glb",
+          "scientificName": "Pseudoliparis swirei",
+          "diet": "Small crustaceans and amphipods",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Xenophyophore",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "right",
+          "scientificName": "Syringammina fragilissima",
+          "diet": "Microorganisms and organic particles filtered from sediment",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        },
+        {
+          "name": "Sea Cucumber (Holothurian)",
+          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "side": "left",
+          "scientificName": "Holothuroidea",
+          "diet": "Marine snow, bacteria, and decaying organic debris",
+          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+        }
+      ]
+    }
+  ]
+}
