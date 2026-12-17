@@ -1,10 +1,3 @@
-@font-face {
-  font-family: "Trade Gothic Bold Condensed";
-  src: url("../fonts/Trade Gothic Bold Condensed No. 20.otf") format("opentype");
-  font-weight: bold;
-  font-style: normal;
-}
-
 /* Reset & Base Styles */
 * {
   box-sizing: border-box;
@@ -13,8 +6,7 @@
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 400;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #ffffff;
   background: linear-gradient(to bottom,
       #00a6c9 0%,
@@ -24,52 +16,73 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, .site-title {
-  font-family: "Trade Gothic Bold Condensed", sans-serif;
-}
-
-p {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 400;
-}
-
-/* Header & Navigation */
-header {
-  border-bottom: 1px solid #000000;
-  background-color: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(4px);
-  position: sticky;
+/* Cursor Glow (prominence increases with scroll depth) */
+.cursor-glow {
+  position: fixed;
   top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(156, 208, 236, 0.45) 0%,
+      rgba(122, 183, 199, 0.18) 45%,
+      rgba(0, 166, 201, 0) 72%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 150;
+  opacity: 0.12;
+  transition: opacity 0.25s ease;
+}
+
+/* Header & Navigation (Bubble Aesthetic) */
+header {
+  border-bottom: 1px solid rgba(156, 208, 236, 0.45);
+  background: linear-gradient(180deg, rgba(0, 166, 201, 0.32), rgba(30, 116, 187, 0.2));
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  color: #e0e0e0;
+  color: #ffffff;
+  box-shadow: inset 0 -1px 8px rgba(255, 255, 255, 0.2);
 }
 
 .site-title {
   text-align: center;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   padding: 14px 0 6px 0;
   letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(4, 11, 30, 0.55);
 }
 
 nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 12px;
-  background-color: #0f0f0f;
-  padding-top: 8px;
+  padding-top: 6px;
 }
 
 nav a {
   text-decoration: none;
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 208, 236, 0.55);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.28), rgba(30, 95, 116, 0.25));
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 nav a:hover {
-  color: #000000;
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.48), rgba(30, 95, 116, 0.4));
+  transform: translateY(-1px);
 }
 
 .nav-separator {
@@ -78,19 +91,20 @@ nav a:hover {
   user-select: none;
 }
 
-/* Hero Section (Entry Screen) */
+/* Hero Section (Entry Screen, extends under fixed header and fades seamlessly into body gradient) */
 .hero-section {
-  min-height: calc(100vh - 85px);
+  position: relative;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 20px;
+  padding: 110px 20px 60px;
   background-image: linear-gradient(rgba(0, 166, 201, 0.3), rgba(0, 166, 201, 0.3)), url(../imgs/2084c815-7ed7-48da-8feb-7f69dce6c9ed.png);
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
-  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
 }
 
 .hero-content {
@@ -102,27 +116,30 @@ nav a:hover {
 }
 
 .hero-content h1 {
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
   margin-bottom: 16px;
-  color: #111111;
+  color: #06141d;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.55);
 }
 
 .divider-line {
-  width: 48px;
-  height: 2px;
-  background-color: #333333;
+  width: 56px;
+  height: 3px;
+  background-color: #06141d;
   margin-bottom: 20px;
 }
 
 .hero-content p {
-  color: #1a1a1a;
-  font-size: 1.05rem;
+  color: #06141d;
+  font-size: 1.15rem;
+  font-weight: 600;
   margin-bottom: 40px;
-  max-width: 520px;
+  max-width: 540px;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.55);
 }
 
-/* Scroll Button */
+/* Scroll Button (Bubble Aesthetic) */
 .scroll-indicator {
   display: inline-flex;
   flex-direction: column;
@@ -134,26 +151,33 @@ nav a:hover {
 }
 
 .scroll-circle {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid #333333;
-  background-color: #333333;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid rgba(156, 208, 236, 0.8);
   border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(230, 246, 252, 0.55), rgba(122, 183, 199, 0.3) 60%, rgba(30, 95, 116, 0.45) 100%);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(8, 27, 38, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .scroll-circle svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
+  width: 15px;
+  height: 15px;
+  stroke: #ffffff;
 }
 
 .scroll-label {
-  font-size: 0.85rem;
-  color: #666666;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #06141d;
+  padding: 6px 18px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.22), rgba(30, 95, 116, 0.28));
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.32), 0 4px 14px rgba(8, 27, 38, 0.2);
 }
 
 .scroll-indicator:hover .scroll-circle {
@@ -167,23 +191,19 @@ nav a:hover {
 
 #parts-container {
   position: relative;
-  max-width: 1360px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .part-section {
   position: relative;
-  min-height: 100vh;
-  padding: 80px 24px;
+  min-height: 140vh;
+  padding: 110px 24px;
 
-  /* Fade in / Fade out transition */
-  opacity: 0.15;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-#part-1 {
-  border-top: none;
+  /* Smooth fade in / fade out & gentle drift */
+  opacity: 0.12;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
 }
 
 .part-section.is-visible {
@@ -194,36 +214,116 @@ nav a:hover {
 .part-header {
   position: relative;
   z-index: 2;
-  padding: 16px 0;
+  padding: 28px 24px;
   margin-bottom: 50px;
   text-align: center;
 }
 
-/* Dark text for lighter zones (Part 1 & Part 2), white text for Part 3 */
-.part-title {
-  color: #111111;
+#part-1 .part-header {
+  background: radial-gradient(ellipse at center, rgba(14, 143, 194, 0.95) 30%, rgba(14, 143, 194, 0) 72%);
 }
 
-.part-description {
-  color: #111111;
+#part-2 .part-header {
+  background: radial-gradient(ellipse at center, rgba(24, 88, 152, 0.95) 30%, rgba(24, 88, 152, 0) 72%);
+}
+
+#part-3 .part-header {
+  background: radial-gradient(ellipse at center, rgba(10, 26, 68, 0.95) 30%, rgba(10, 26, 68, 0) 72%);
+}
+
+#part-1 .part-title,
+#part-1 .part-description,
+#part-1 .creature-name,
+#part-1 .creature-info-box .creature-desc,
+#part-1 .inline-info-panel,
+#part-1 .inline-panel-title,
+#part-1 .inline-panel-scientific,
+#part-1 .inline-panel-desc,
+#part-1 .inline-panel-fact,
+#part-1 .inline-panel-close {
+  color: #000000;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.35);
+}
+
+#part-2 .part-title,
+#part-2 .part-description,
+#part-2 .creature-name,
+#part-2 .creature-info-box .creature-desc,
+#part-2 .inline-info-panel,
+#part-2 .inline-panel-title,
+#part-2 .inline-panel-scientific,
+#part-2 .inline-panel-desc,
+#part-2 .inline-panel-fact,
+#part-2 .inline-panel-close,
+#part-3 .part-title,
+#part-3 .part-description,
+#part-3 .creature-name,
+#part-3 .creature-info-box .creature-desc,
+#part-3 .inline-info-panel,
+#part-3 .inline-panel-title,
+#part-3 .inline-panel-scientific,
+#part-3 .inline-panel-desc,
+#part-3 .inline-panel-fact,
+#part-3 .inline-panel-close {
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(4, 11, 30, 0.6);
+}
+
+#part-1 .part-description,
+#part-2 .part-description {
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.22), rgba(30, 95, 116, 0.28));
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.32), 0 4px 14px rgba(8, 27, 38, 0.2);
+}
+
+#part-1 .part-description {
+  color: #000000;
+}
+
+#part-1 .creature-name,
+#part-1 .creature-info-box,
+#part-2 .creature-name,
+#part-2 .creature-info-box {
+  border-radius: 26px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.22), rgba(30, 95, 116, 0.28));
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.32), 0 4px 14px rgba(8, 27, 38, 0.2);
+}
+
+#part-1 .creature-info-box .creature-desc,
+#part-2 .creature-info-box .creature-desc {
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 #part-3 .part-title,
 #part-3 .part-description {
   color: #ffffff;
+  text-shadow: 0 2px 6px rgba(4, 11, 30, 0.6);
+}
+
+#part-3 .creature-name,
+#part-3 .creature-info-box,
+#part-3 .creature-info-box .creature-desc {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(12, 31, 80, 0.82), rgba(4, 11, 30, 0.88));
 }
 
 .part-title {
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 700;
+  margin-bottom: 10px;
   color: #1a1a1a;
 }
 
 .part-description {
-  font-size: 1rem;
-  color: #1a1a1a;
-  max-width: 600px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #666666;
+  max-width: 620px;
   margin: 0 auto;
 }
 
@@ -233,17 +333,19 @@ nav a:hover {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 95px;
+  gap: 110px;
 }
 
-/* Vertical Spine Line (continuous, centered at 50%) */
+/* Vertical Spine Line (slightly wavy, continuous, centered at 50%) */
 .timeline-spine {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 1.5px;
-  background-color: rgba(255, 255, 255, 0.65);
+  width: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='48' viewBox='0 0 16 48'%3E%3Cpath d='M8 0 Q 13 12, 8 24 T 8 48' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center top;
   transform: translateX(-50%);
 }
 
@@ -256,17 +358,18 @@ nav a:hover {
   min-height: 120px;
 }
 
-/* Connection node circle centered on the vertical spine */
+/* Connection bubble node centered on the vertical spine (opaque so line isn't visible under it) */
 .timeline-node {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
-  border: 2px solid #333333;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #9cd0ec;
   border-radius: 50%;
-  background-color: #ffffff;
+  background: radial-gradient(circle at 30% 30%, #e6f6fc, #7ab7c7 55%, #1e5f74 100%);
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.75);
   z-index: 3;
 }
 
@@ -274,7 +377,7 @@ nav a:hover {
 .creature-branch {
   position: relative;
   width: 240px;
-  height: 250px;
+  height: 200px;
 }
 
 /* Connector Line (always at 50% to connect directly to the circle) */
@@ -294,18 +397,51 @@ nav a:hover {
   left: 8px;
   right: 8px;
   margin-bottom: 10px;
-  padding: 6px 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(156, 208, 236, 0.65);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.3), rgba(30, 95, 116, 0.38));
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-align: center;
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
-.creature-branch .creature-desc {
-  display: none;
+.creature-info-box {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.24), rgba(30, 95, 116, 0.38));
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(8, 27, 38, 0.25);
+  color: #f0f7fa;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.creature-row:has(.creature-model-box:hover) .creature-name {
+.creature-info-box .creature-desc {
+  display: block;
+  font-size: 0.82rem;
+  color: #f0f7fa;
+  line-height: 1.4;
+}
+
+.creature-row:has(.creature-model-box:hover) .creature-name,
+.creature-row:has(.creature-model-box:hover) .creature-info-box {
   opacity: 1;
+}
+
+.creature-row.is-expanded .creature-name,
+.creature-row.is-expanded .creature-info-box {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* -------------------------------------------------------------------------
@@ -353,8 +489,8 @@ nav a:hover {
    ------------------------------------------------------------------------- */
 .creature-model-box {
   position: relative;
-  width: 320px;
-  height: 250px;
+  width: 260px;
+  height: 200px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -364,51 +500,20 @@ nav a:hover {
   text-align: center;
   z-index: 2;
   cursor: pointer;
+  border-radius: 26px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.22), rgba(30, 95, 116, 0.28));
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.32), 0 4px 14px rgba(8, 27, 38, 0.2);
+  transition: transform 0.4s ease;
 }
 
-.creature-model-box::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(160, 235, 255, 0.25) 0%,
-    rgba(0, 166, 201, 0.08) 45%,
-    transparent 70%
-  );
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.creature-model-box:hover::before {
-  opacity: 1;
+.creature-model-box.is-zoomed {
+  transform: scale(1.1);
 }
 
 .creature-model-box.anglerfish-box {
   width: 300px;
   height: 240px;
-}
-
-#part-1 .creature-model-box {
-  width: 380px;
-  height: 300px;
-}
-
-#part-1 .creature-model-box.anglerfish-box {
-  width: 400px;
-  height: 310px;
-}
-
-#part-1 .creature-row:nth-child(3) .creature-model-box {
-  width: 420px;
-  height: 330px;
 }
 
 .modelviewer {
@@ -521,21 +626,24 @@ model-viewer::part(default-progress-bar) {
   pointer-events: auto;
 }
 
-/* White creature names from Part 2 Model 3 onward */
-#part-2 .creature-row:nth-child(3) .creature-name,
-#part-3 .creature-name {
-  color: #ffffff;
-}
+
 
 .modal-box {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  background-color: #dff3fd;
-  border: 1.5px solid #68a0af;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  padding: 28px 24px 24px;
+  max-width: 460px;
+  background: linear-gradient(155deg, #e8f6fc 0%, #9cd0ec 100%);
+  border: 2px solid #5f94a6;
+  border-radius: 24px;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.7), 0 10px 28px rgba(8, 27, 38, 0.45);
+  padding: 30px 26px 26px;
+  color: #041018;
+  transform: scale(0.9);
+  transition: transform 0.35s ease;
+}
+
+.modal-overlay.is-open .modal-box {
+  transform: scale(1);
 }
 
 .modal-close {
@@ -555,23 +663,25 @@ model-viewer::part(default-progress-bar) {
 }
 
 .modal-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #111111;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #041018;
   margin-bottom: 4px;
 }
 
 .modal-scientific {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   font-style: italic;
-  color: #666666;
+  color: #123548;
   margin-bottom: 18px;
 }
 
 .modal-section {
-  margin-bottom: 14px;
-  font-size: 0.95rem;
-  color: #333333;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #041018;
 }
 
 .modal-section:last-child {
@@ -609,21 +719,24 @@ model-viewer::part(default-progress-bar) {
   pointer-events: auto;
 }
 
-/* White creature names from Part 2 Model 3 onward */
-#part-2 .creature-row:nth-child(3) .creature-name,
-#part-3 .creature-name {
-  color: #ffffff;
-}
+
 
 .modal-box {
   position: relative;
   width: 100%;
-  max-width: 440px;
-  background-color: #dff3fd;
-  border: 1.5px solid #68a0af;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  padding: 28px 24px 24px;
+  max-width: 460px;
+  background: linear-gradient(155deg, #e8f6fc 0%, #9cd0ec 100%);
+  border: 2px solid #5f94a6;
+  border-radius: 24px;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.7), 0 10px 28px rgba(8, 27, 38, 0.45);
+  padding: 30px 26px 26px;
+  color: #041018;
+  transform: scale(0.9);
+  transition: transform 0.35s ease;
+}
+
+.modal-overlay.is-open .modal-box {
+  transform: scale(1);
 }
 
 .modal-close {
@@ -643,23 +756,25 @@ model-viewer::part(default-progress-bar) {
 }
 
 .modal-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: #111111;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #041018;
   margin-bottom: 4px;
 }
 
 .modal-scientific {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   font-style: italic;
-  color: #666666;
+  color: #123548;
   margin-bottom: 18px;
 }
 
 .modal-section {
-  margin-bottom: 14px;
-  font-size: 0.95rem;
-  color: #333333;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #041018;
 }
 
 .modal-section:last-child {
@@ -673,47 +788,257 @@ model-viewer::part(default-progress-bar) {
 }
 
 /* ==========================================================================
-   Cursor Glow Effect
+   Depth Slide-In Notification
    ========================================================================== */
 
-.cursor-glow {
+.depth-notification {
   position: fixed;
-  top: -500px;
-  left: -500px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-      rgba(160, 235, 255, 0.35) 0%,
-      rgba(0, 166, 201, 0.12) 45%,
-      transparent 70%);
-  transform: translate(-50%, -50%);
+  bottom: 24px;
+  right: 24px;
+  max-width: 280px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(156, 208, 236, 0.65);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.28), rgba(12, 31, 80, 0.75));
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(8, 27, 38, 0.35);
+  color: #ffffff;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(130%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
   pointer-events: none;
-  z-index: 50;
-  opacity: 0.15;
-  transition: opacity 0.2s ease;
+}
+
+.depth-notification.is-visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.depth-zone {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #9cd0ec;
+}
+
+.depth-landmark {
+  font-size: 0.8rem;
+  color: #f0f7fa;
+  line-height: 1.35;
+}
+
+
+/* ==========================================================================
+   Depth Slide-In Notification
+   ========================================================================== */
+
+.depth-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  max-width: 280px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(156, 208, 236, 0.65);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.28), rgba(12, 31, 80, 0.75));
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(8, 27, 38, 0.35);
+  color: #ffffff;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(130%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.depth-notification.is-visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.depth-zone {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #9cd0ec;
+}
+
+.depth-landmark {
+  font-size: 0.8rem;
+  color: #f0f7fa;
+  line-height: 1.35;
 }
 
 /* ==========================================================================
-   Cursor Glow Effect
+   Water Ripple Effects
    ========================================================================== */
 
-.cursor-glow {
+.water-ripple {
   position: fixed;
-  top: -500px;
-  left: -500px;
-  width: 320px;
-  height: 320px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle,
-      rgba(160, 235, 255, 0.35) 0%,
-      rgba(0, 166, 201, 0.12) 45%,
-      transparent 70%);
-  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(156, 208, 236, 0.65);
+  background: radial-gradient(circle, rgba(156, 208, 236, 0.16) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 50;
-  opacity: 0.15;
-  transition: opacity 0.2s ease;
+  z-index: 140;
+  transform: translate(-50%, -50%) scale(0);
+  animation: water-ripple 0.9s ease-out forwards;
 }
 
+@keyframes water-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
 
+.bubble-trail {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(156, 208, 236, 0.75);
+  background: radial-gradient(circle at 30% 30%, rgba(230, 246, 252, 0.8), rgba(122, 183, 199, 0.25));
+  pointer-events: none;
+  z-index: 140;
+  transform: translate(-50%, -50%) scale(0.8);
+  animation: bubble-float 0.8s ease-out forwards;
+}
+
+@keyframes bubble-float {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, calc(-50% - 24px)) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Inline Expanding Info Panel (Expands toward empty side)
+   ========================================================================== */
+
+.inline-info-panel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scaleX(0.85);
+  width: 0;
+  min-height: 200px;
+  max-height: 280px;
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  border-radius: 26px;
+  border: 1.5px solid rgba(156, 208, 236, 0.6);
+  background: linear-gradient(135deg, rgba(156, 208, 236, 0.22), rgba(30, 95, 116, 0.28));
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.32), 0 4px 14px rgba(8, 27, 38, 0.2);
+  color: #ffffff;
+  z-index: 20;
+  transition: width 0.4s ease, opacity 0.35s ease, padding 0.4s ease, transform 0.4s ease;
+}
+
+.creature-row.left .inline-info-panel {
+  right: calc(100% + 14px);
+  transform-origin: right center;
+}
+
+.creature-row.right .inline-info-panel {
+  left: calc(100% + 14px);
+  transform-origin: left center;
+}
+
+.creature-row.is-expanded .inline-info-panel {
+  width: 280px;
+  padding: 16px 18px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scaleX(1);
+}
+
+.inline-panel-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.inline-panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(4, 11, 30, 0.45);
+  margin-bottom: 2px;
+  padding-right: 22px;
+}
+
+.inline-panel-scientific {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #e6f4f9;
+  margin-bottom: 10px;
+}
+
+.inline-panel-desc,
+.inline-panel-fact {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #f0f7fa;
+  text-shadow: 0 1px 3px rgba(4, 11, 30, 0.4);
+  margin-bottom: 8px;
+}
+
+.inline-panel-fact {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Section Background Videos (Play on scroll, pause on stop)
+   ========================================================================== */
+
+.part-bg-video {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  transition: opacity 0.8s ease;
+}
+
+.part-section.is-visible .part-bg-video {
+  opacity: 0.28;
+}
+
+.timeline-container {
+  z-index: 1;
+}

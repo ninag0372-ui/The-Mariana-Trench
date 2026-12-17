@@ -1,9 +1,18 @@
 {
   "title": "Mariana's Trench",
   "navigation": [
-    { "label": "Part 1", "target": "#part-1" },
-    { "label": "Part 2", "target": "#part-2" },
-    { "label": "Part 3", "target": "#part-3" }
+    {
+      "label": "Part 1",
+      "target": "#part-1"
+    },
+    {
+      "label": "Part 2",
+      "target": "#part-2"
+    },
+    {
+      "label": "Part 3",
+      "target": "#part-3"
+    }
   ],
   "hero": {
     "heading": "What is the Mariana Trench?",
@@ -17,28 +26,28 @@
       "creatures": [
         {
           "name": "Anglerfish",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Uses a bioluminescent lure to attract prey in near pitch-black waters.",
           "side": "left",
           "model": "models/outer-wilds-angler-fish/source/AnglerFish.glb",
           "scientificName": "Melanocetus johnsonii",
           "diet": "Small deep-sea fish, crustaceans, and cephalopods",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Only female anglerfish have the glowing lure; males are much smaller and fuse to the female's body."
         },
         {
           "name": "Barreleye Fish",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Features a transparent, fluid-filled dome on its head with glowing tubular eyes.",
           "side": "right",
           "scientificName": "Macropinna microstoma",
           "diet": "Small crustaceans and jellyfish tentacles",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Its eyes can rotate upward through its transparent head to spot silhouettes of prey above."
         },
         {
           "name": "Goblin Shark",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "A rare deep-sea shark known for its protruding jaws and elongated snout.",
           "side": "left",
           "scientificName": "Mitsukurina owstoni",
           "diet": "Deep-sea fish, squid, and crustaceans",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Often called a 'living fossil,' it is the only surviving member of a lineage that is 125 million years old."
         }
       ]
     },
@@ -49,28 +58,28 @@
       "creatures": [
         {
           "name": "Dumbo Octopus",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Deepest-living octopus known, named for ear-like fins that propel it through the abyss.",
           "side": "left",
           "model": "models/dumbo_octopus.glb",
           "scientificName": "Grimpoteuthis",
           "diet": "Copepods, isopods, bristle worms, and amphipods",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Unlike most octopuses, it has no ink sac because it rarely encounters predators in the deep sea."
         },
         {
           "name": "Giant Amphipod",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Shrimp-like scavengers that grow unusually large due to deep-sea gigantism.",
           "side": "right",
           "scientificName": "Alicella gigantea",
           "diet": "Detritus, carrion, and decaying organic matter on the seafloor",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "While most amphipods are less than an inch long, giant amphipods can grow over 11 inches."
         },
         {
           "name": "Fangtooth",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Possesses the largest teeth proportional to body size of any fish in the ocean.",
           "side": "left",
           "scientificName": "Anoplogaster cornuta",
           "diet": "Fish, squid, and crustaceans",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Its lower teeth are so long that it has special sockets on the roof of its mouth to keep from stabbing its own brain."
         }
       ]
     },
@@ -81,28 +90,28 @@
       "creatures": [
         {
           "name": "Mariana Snailfish",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "The deepest-living fish ever captured, thriving at depths exceeding 26,000 feet.",
           "side": "left",
           "model": "models/mariana_snailfish.glb",
           "scientificName": "Pseudoliparis swirei",
           "diet": "Small crustaceans and amphipods",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Its gelatinous body and lack of scales help it survive crushing pressures over 800 times greater than at the surface."
         },
         {
           "name": "Xenophyophore",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "info": "Giant single-celled protozoans resembling sponges that carpet sections of the seabed.",
           "side": "right",
           "scientificName": "Syringammina fragilissima",
           "diet": "Microorganisms and organic particles filtered from sediment",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "Despite growing up to 8 inches wide, the entire organism is just one single giant cell."
         },
         {
-          "name": "Sea Cucumber (Holothurian)",
-          "info": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+          "name": "Sea Cucumber",
+          "info": "Abundant scavengers feeding on marine snow that drifts down to the ocean floor.",
           "side": "left",
           "scientificName": "Holothuroidea",
           "diet": "Marine snow, bacteria, and decaying organic debris",
-          "funFact": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip."
+          "funFact": "In the deepest parts of the trench, sea cucumbers can make up more than 90% of the total animal biomass."
         }
       ]
     }
